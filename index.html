@@ -160,6 +160,41 @@ input{text-transform:lowercase;letter-spacing:.2em;width:9em}
 #replay .skip{position:absolute;bottom:calc(9vh + 12px);right:18px;font-size:14px;color:#fff;text-shadow:0 1px 6px #000}
 @media(max-width:600px){.plate{padding:6px 8px}.plate .who{font-size:13px}.clock{font-size:30px}#pauseBtn{top:calc(70px + env(safe-area-inset-top))}}
 @media(prefers-reduced-motion:reduce){#banner.show{animation:none;opacity:1}}
+
+/* ui refresh: icons, hud */
+.ic{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.menu button{display:inline-flex;align-items:center;gap:10px}
+.menu button .ic{opacity:.92}
+.title .menu button:not(.go){background:rgba(22,16,12,.66);border-color:rgba(255,236,210,.2)}
+.title .menu button:not(.go):hover{background:rgba(217,176,122,.26);border-color:var(--clay)}
+button.go{background:linear-gradient(180deg,#ec5338,#cf3320);box-shadow:0 4px 0 #8f2114,0 10px 24px rgba(160,30,10,.35)}
+button.go:hover{background:linear-gradient(180deg,#f6634a,#dd3e2a)}
+.panel{background:linear-gradient(180deg,rgba(36,26,19,.84),rgba(20,14,10,.8));box-shadow:inset 0 1px 0 rgba(255,240,220,.08),0 18px 40px rgba(0,0,0,.35)}
+.plate{position:relative;padding:9px 14px 10px;border-radius:16px;background:linear-gradient(180deg,rgba(32,23,17,.86),rgba(16,11,8,.82));box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,240,220,.08);min-width:200px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#pl0{border-left:4px solid var(--p1)}
+#pl1{border-right:4px solid var(--p2)}
+.pips{gap:6px;margin:5px 0 7px}
+.pips span{width:20px;height:20px;border:0;border-radius:0;background:rgba(255,255,255,.2);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='16.2' rx='5.4' ry='4.6'/%3E%3Ccircle cx='4.9' cy='10.2' r='2.3'/%3E%3Ccircle cx='9.2' cy='5.6' r='2.4'/%3E%3Ccircle cx='14.8' cy='5.6' r='2.4'/%3E%3Ccircle cx='19.1' cy='10.2' r='2.3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='16.2' rx='5.4' ry='4.6'/%3E%3Ccircle cx='4.9' cy='10.2' r='2.3'/%3E%3Ccircle cx='9.2' cy='5.6' r='2.4'/%3E%3Ccircle cx='14.8' cy='5.6' r='2.4'/%3E%3Ccircle cx='19.1' cy='10.2' r='2.3'/%3E%3C/svg%3E") center/contain no-repeat;transition:background .3s,transform .3s}
+#pl0 .pips span.on{background:var(--p1);transform:scale(1.12)}
+#pl1 .pips span.on{background:var(--p2);transform:scale(1.12)}
+.bar{height:7px;border-radius:4px;background:rgba(255,255,255,.1)}
+.bar i{background:linear-gradient(90deg,#7fcf6a,#c7ef8e);border-radius:4px}
+.bar.ch{height:4px;margin-top:4px;background:rgba(255,255,255,.06)}
+.bar.ch i{background:linear-gradient(90deg,#ff9a3d,#ff4a2a)}
+.clock{position:relative;width:72px;height:72px;min-width:0;display:grid;place-items:center;border-radius:50%;font-size:34px;background:radial-gradient(circle at 50% 35%,rgba(48,34,24,.92),rgba(16,11,8,.9));border:2px solid rgba(217,176,122,.55);box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 0 0 4px rgba(0,0,0,.25)}
+.clock small{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;margin:0;background:rgba(224,65,43,.9);color:#fff;border-radius:999px;padding:2px 10px}
+.clock.sd{border-color:#ff6b55;color:#fff;animation:sdp 1s ease-in-out infinite}
+@keyframes sdp{50%{box-shadow:0 0 0 6px rgba(255,90,60,.25),0 8px 24px rgba(0,0,0,.4)}}
+#pauseBtn{top:calc(92px + env(safe-area-inset-top));width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(20,14,10,.7)}
+#netInfo{top:calc(96px + env(safe-area-inset-top))}
+.tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;letter-spacing:.02em;background:radial-gradient(circle at 50% 35%,rgba(60,44,32,.6),rgba(10,7,5,.55));border-color:rgba(255,236,210,.35)}
+.tb svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tbCharge{width:88px;height:88px;border-color:rgba(255,120,80,.6)}
+.tb.dn{background:radial-gradient(circle at 50% 35%,#f0614a,#b72a18)}
+#stick{background:radial-gradient(circle,rgba(0,0,0,.15),rgba(0,0,0,.35));border-color:rgba(255,236,210,.3)}
+#knob{background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.6),rgba(255,255,255,.25));box-shadow:0 4px 12px rgba(0,0,0,.4)}
+#hint{background:rgba(18,13,9,.72);padding:7px 16px}
+@media(max-width:600px){.plate{min-width:0;padding:6px 9px}.clock{width:56px;height:56px;font-size:26px}.pips span{width:15px;height:15px}#pauseBtn{top:calc(80px + env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
@@ -174,16 +209,16 @@ input{text-transform:lowercase;letter-spacing:.2em;width:9em}
       <span class="chip">Daily fight: <b id="tDaily">New today</b></span>
     </div>
     <div class="menu">
-      <button class="go big" data-go="ladder">Climb the house</button>
-      <button class="go" data-go="daily">Daily fight</button>
-      <button data-go="closet">Cat closet</button>
+      <button class="go big" data-go="ladder"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M17 3l3 3-3 3"/></svg>Climb the house</button>
+      <button class="go" data-go="daily"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>Daily fight</button>
+      <button data-go="closet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5a2 2 0 1 1 2-2c0 1-2 1.4-2 3v.5L3.5 15a1.6 1.6 0 0 0 1 3h15a1.6 1.6 0 0 0 1-3L12 9"/></svg>Cat closet</button>
     </div>
     <div class="menu" style="margin-top:10px">
-      <button data-go="bot">Free play vs the bot</button>
-      <button data-go="local">Two players, one keyboard</button>
-      <button data-go="online">Play online</button>
-      <button data-go="test">Test room</button>
-      <button data-go="help">How to play</button>
+      <button data-go="bot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M9.5 16.5h5M3 12.5v3M21 12.5v3"/></svg>Free play vs the bot</button>
+      <button data-go="local"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="2.5"/><path d="M6.5 11h.01M10 11h.01M14 11h.01M17.5 11h.01M8 14.5h8"/></svg>Two players, one keyboard</button>
+      <button data-go="online"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>Play online</button>
+      <button data-go="test"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>Test room</button>
+      <button data-go="help"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.6M12 17h.01"/></svg>How to play</button>
     </div>
     <div class="row" style="margin-top:14px">
       <button id="btnSound" aria-pressed="true">Sound on</button>
@@ -284,16 +319,20 @@ input{text-transform:lowercase;letter-spacing:.2em;width:9em}
     <div class="two">
       <div class="panel"><div class="lbl">The fight</div>
         <p>Push the other cat off the edge. Each round lasts 20 seconds; after that comes a 10-second sudden push. If nobody falls, the cat nearer the middle wins. First to 3 rounds takes the match.</p>
-        <p><b>Swat</b> is a quick paw that knocks the other cat back, and knocks off a cat hanging from the edge. <b>Charge</b>: hold to wiggle, let go to body slam. <b>Loaf</b>: hold to tuck in and become very heavy, but you can't move. A cat pushed just past the edge hangs on by its claws: push back in and tap to climb up.</p>
+        <p>The camera rides behind your cat, so forward always means toward the other cat. Lean into it and your cat keeps shoving.</p>
+        <p><b>Swat</b> is a quick paw that knocks the other cat back, and knocks off a cat hanging from the edge. <b>Slam</b>: hold to crouch and wiggle, let go to throw your whole weight. The longer you hold, the harder it lands. <b>Loaf</b>: hold to tuck in and become very heavy, but you can't move. A cat pushed just past the edge hangs on by its claws: push back in and tap to climb up.</p>
         <p><b>Treats</b> come from every match: more for a win, extra for a body slam off the edge, for knocking off a cat that's hanging on, and for a 3 to 0. Spend them in the Cat closet on coats, hats, collars and arenas.</p>
         <p>Watch the house: butter is slippery, the rolling pin rolls through, the blender shakes, the lazy Susan turns, pillows bounce and the soap drifts.</p>
       </div>
       <div class="panel"><div class="lbl">Keys</div>
         <div class="keys">
-          <span>Playing the bot</span><b>WASD or arrows, J or Space swat, K charge, L or Shift loaf</b>
-          <span>Player 1</span><b>WASD, F swat, G charge, H loaf</b>
-          <span>Player 2</span><b>Arrows, comma swat, period charge, slash loaf (or numpad 1 2 3)</b>
-          <span>Gamepad</span><b>Stick, A swat, X or RT charge, B or LT loaf</b>
+          <span>Move</span><b>WASD or arrows</b>
+          <span>Slam</span><b>Hold Space (or right mouse button), let go</b>
+          <span>Swat</span><b>J or left click</b>
+          <span>Loaf</span><b>Shift</b>
+          <span>Player 1</span><b>WASD, F swat, G slam, H loaf</b>
+          <span>Player 2</span><b>Arrows, comma swat, period slam, slash loaf (or numpad 1 2 3)</b>
+          <span>Gamepad</span><b>Stick, A swat, X or RT slam, B or LT loaf</b>
           <span>Phone</span><b>Left thumb stick, buttons on the right</b>
           <span>Pause</span><b>Esc or P</b>
         </div>
@@ -327,12 +366,12 @@ input{text-transform:lowercase;letter-spacing:.2em;width:9em}
       <div class="plate r" id="pl1"><div class="who"></div><div class="pips"><span></span><span></span><span></span></div><div class="bar"><i></i></div><div class="bar ch"><i></i></div></div>
     </div>
     <div id="netInfo"></div>
-    <button id="pauseBtn" aria-label="Pause">Pause</button>
+    <button id="pauseBtn" aria-label="Pause"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
     <div id="banner"><div class="big"></div><div class="s"></div></div>
     <div id="hint"></div>
   </div>
   <div id="replay"><div class="bar top"></div><div class="bar bot"></div><div class="tag">Replay</div><div class="skip">Tap or press any key to skip</div></div>
-  <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tbSwat">Swat</div><div class="tb" id="tbCharge">Charge</div><div class="tb" id="tbLoaf">Loaf</div></div>
+  <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tbSwat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13V7.5a1.5 1.5 0 0 1 3 0V12M10 11V5.5a1.5 1.5 0 0 1 3 0V11M13 11V6.5a1.5 1.5 0 0 1 3 0V12M16 12V9.5a1.5 1.5 0 0 1 3 0V14c0 4-2.6 7-6.5 7S7 18.5 5.3 15.6L4 13.4a1.5 1.5 0 0 1 2.6-1.5L7 12.5"/></svg><span>Swat</span></div><div class="tb" id="tbCharge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h9M10 7l5 5-5 5"/><path d="M18 5v14"/></svg><span>Slam</span></div><div class="tb" id="tbLoaf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c0-5 3.6-9 8-9s8 4 8 9z"/><path d="M8 8.6 7 5l3.2 2.4M16 8.6 17 5l-3.2 2.4"/></svg><span>Loaf</span></div></div>
 </div>
 <div id="err"><div><h2>Cat Sumo needs 3D graphics</h2><p>This browser couldn't start WebGL 2. Try a recent Chrome, Edge, Firefox or Safari, or turn on hardware acceleration.</p></div></div>
 <script type="module" src="./game.js"></script>
