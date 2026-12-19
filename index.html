@@ -66,6 +66,21 @@ input{text-transform:lowercase;letter-spacing:.2em;width:9em}
 .bar i{display:block;height:100%;width:100%;transform-origin:left;background:#9fe08a}
 .plate.r .bar i{transform-origin:right}
 .bar.ch i{background:var(--red)}
+/* balance: hits knock it down; low balance means the next shove sends you flying */
+.bar.bal{height:8px}
+.bar.bal i{background:linear-gradient(90deg,#ff5a3d,#ffd36a 45%,#9fe08a 80%);background-size:320px 100%}
+.plate.r .bar.bal i{background:linear-gradient(270deg,#ff5a3d,#ffd36a 45%,#9fe08a 80%);background-size:320px 100%;background-position:right}
+.plate.wobbly .bar.bal{animation:wob .25s ease-in-out infinite alternate;box-shadow:0 0 0 1px #ff5a3d}
+@keyframes wob{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}
+.bar.st{height:3px;opacity:.8}.bar.st i{background:#8fc7ff}
+/* edge danger and hit words */
+#danger{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(255,60,30,.55) 100%);transition:opacity .12s}
+.hitword{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font-weight:900;font-size:clamp(22px,3.6vw,40px);letter-spacing:.03em;color:#fff;white-space:nowrap;text-shadow:0 3px 0 var(--red),0 6px 18px rgba(0,0,0,.7);animation:hw .9s cubic-bezier(.2,1.4,.4,1) forwards}
+.hitword.big{font-size:clamp(30px,5vw,58px)}
+.hitword.blue{text-shadow:0 3px 0 #2a7fc9,0 6px 18px rgba(0,0,0,.7)}
+@keyframes hw{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}15%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}30%{transform:translate(-50%,-70%) scale(1)}100%{opacity:0;transform:translate(-50%,-140%) scale(1)}}
+/* Test room move timing */
+#timing{position:absolute;left:12px;bottom:calc(56px + env(safe-area-inset-bottom));display:none;font:600 12px/1.45 ui-monospace,Menlo,monospace;color:#fff;background:rgba(0,0,0,.6);border-radius:8px;padding:8px 10px;pointer-events:none;white-space:pre}
 .clock{font-family:"Dela Gothic One",Impact,sans-serif;font-size:40px;min-width:2.2em;text-align:center;text-shadow:0 3px 14px #000;line-height:1}
 .clock small{display:block;font:800 12px Inter,sans-serif;color:var(--clay);letter-spacing:.06em;margin-top:2px}
 .clock.sd{color:#ff6b55}
@@ -82,6 +97,8 @@ input{text-transform:lowercase;letter-spacing:.2em;width:9em}
 @keyframes mashp{from{transform:scale(1) rotate(-1.5deg)}to{transform:scale(1.08) rotate(1.5deg)}}
 #finish{position:absolute;left:50%;top:80%;transform:translateX(-50%);display:none;pointer-events:none;font-weight:800;font-size:18px;color:#fff;text-shadow:0 2px 8px #000;background:rgba(18,13,9,.62);border:1px solid var(--line);border-radius:999px;padding:7px 16px;white-space:nowrap}
 #finish.on{display:block}
+#fps{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;font:700 12px/1 ui-monospace,Menlo,monospace;color:#d6f5c9;background:rgba(0,0,0,.55);padding:5px 8px;border-radius:6px;pointer-events:none;display:none}
+.fpschk{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.fpschk input{width:18px;height:18px;accent-color:var(--clay)}
 #banner{position:absolute;left:0;right:0;top:34%;text-align:center;pointer-events:none;opacity:0}
 #banner .big{font-size:clamp(44px,9vw,104px);color:#fff;text-shadow:0 5px 0 var(--red),0 10px 40px rgba(0,0,0,.7)}
 #banner .s{font-weight:800;font-size:20px;color:#fff;text-shadow:0 2px 10px #000;margin-top:8px}
@@ -143,6 +160,8 @@ input{text-transform:lowercase;letter-spacing:.2em;width:9em}
 #sCloset{padding-right:0}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tabs button{min-height:38px;padding:6px 14px;border-radius:999px}
+.tgrid label.chk{display:flex;flex-direction:row;align-items:center;gap:8px;cursor:pointer}
+.tgrid label.chk input{width:20px;height:20px;accent-color:var(--clay)}
 button.mini{min-height:30px;padding:4px 12px;border-radius:999px;font-size:13px;margin-left:4px}
 .tabs button[aria-pressed=true]{background:rgba(217,176,122,.25);border-color:var(--clay)}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
@@ -237,7 +256,8 @@ button.go:hover{background:linear-gradient(180deg,#f6634a,#dd3e2a)}
     <div class="row" style="margin-top:14px">
       <button id="btnSound" aria-pressed="true">Sound on</button>
       <label class="small" for="selQ">Graphics</label>
-      <select id="selQ"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+      <select id="selQ"><option value="auto">Auto</option><option value="ultra">Ultra</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+      <label class="small fpschk"><input type="checkbox" id="chkFps"> Show FPS</label>
       <span class="small" id="tSave">Progress is saved in this browser.</span>
     </div>
   </div></section>
@@ -299,6 +319,9 @@ button.go:hover{background:linear-gradient(180deg,#f6634a,#dd3e2a)}
       <label>Your coat<select id="tsCoat"></select></label>
       <label>Hat<select id="tsHat"></select></label>
       <label>Collar<select id="tsCollar"></select></label>
+      <label class="chk"><input type="checkbox" id="tsBoxes"> Show hitboxes</label>
+      <label class="chk"><input type="checkbox" id="tsTiming"> Show move timing</label>
+      <label class="chk"><input type="checkbox" id="tsSlow"> Quarter speed</label>
     </div><p class="small" id="tsSays" style="margin:14px 0 0"></p>
     <p class="small" style="margin:6px 0 0">Win with a ring-out to see the slow-motion replay. Esc pauses.</p></div>
     <div class="row"><button class="go" id="btnTest">Start test fight</button><button id="btnTestRand">Surprise me</button><button data-go="title">Back</button></div>
@@ -376,14 +399,16 @@ button.go:hover{background:linear-gradient(180deg,#f6634a,#dd3e2a)}
 
   <div id="hud">
     <div class="plates">
-      <div class="plate" id="pl0"><div class="who"></div><div class="pips"><span></span><span></span><span></span></div><div class="bar"><i></i></div><div class="bar ch"><i></i></div></div>
+      <div class="plate" id="pl0"><div class="who"></div><div class="pips"><span></span><span></span><span></span></div><div class="bar bal" title="Balance"><i></i></div><div class="bar ch"><i></i></div><div class="bar st" title="Stamina"><i></i></div></div>
       <div class="clock" id="clock">20</div>
-      <div class="plate r" id="pl1"><div class="who"></div><div class="pips"><span></span><span></span><span></span></div><div class="bar"><i></i></div><div class="bar ch"><i></i></div></div>
+      <div class="plate r" id="pl1"><div class="who"></div><div class="pips"><span></span><span></span><span></span></div><div class="bar bal" title="Balance"><i></i></div><div class="bar ch"><i></i></div><div class="bar st" title="Stamina"><i></i></div></div>
     </div>
     <div id="netInfo"></div>
     <button id="pauseBtn" aria-label="Pause"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
     <div id="banner"><div class="big"></div><div class="s"></div></div>
     <div id="hint"></div>
+    <div id="danger"></div>
+    <div id="timing"></div>
     <div class="mash" id="mash0"><div class="mt"></div><div class="ms"></div><div class="mb"><i></i></div></div>
     <div class="mash" id="mash1"><div class="mt"></div><div class="ms"></div><div class="mb"><i></i></div></div>
     <div id="finish">They're hanging on. <b>Push them off!</b></div>
