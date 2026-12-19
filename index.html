@@ -69,6 +69,19 @@ input{text-transform:lowercase;letter-spacing:.2em;width:9em}
 .clock{font-family:"Dela Gothic One",Impact,sans-serif;font-size:40px;min-width:2.2em;text-align:center;text-shadow:0 3px 14px #000;line-height:1}
 .clock small{display:block;font:800 12px Inter,sans-serif;color:var(--clay);letter-spacing:.06em;margin-top:2px}
 .clock.sd{color:#ff6b55}
+/* climb-back prompt while a cat hangs off the edge */
+.mash{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;display:none;min-width:230px}
+.mash.on{display:block}
+.mash.l{left:27%}.mash.r{left:73%}
+.mash .mt{font-weight:900;font-size:clamp(34px,6.5vw,64px);letter-spacing:.02em;color:#fff;text-shadow:0 4px 0 var(--red),0 8px 30px rgba(0,0,0,.75);animation:mashp .16s ease-in-out infinite alternate}
+.mash .mt kbd{display:inline-block;font:inherit;min-width:1.1em;padding:0 .22em;margin:0 .08em;border-radius:.18em;background:#fff;color:#1b130d;text-shadow:none;box-shadow:0 .12em 0 #9a8c7a,0 .25em .6em rgba(0,0,0,.5)}
+.mash .ms{font-weight:800;font-size:15px;color:#fff;text-shadow:0 2px 8px #000;margin-top:6px}
+.mash .mb{height:12px;margin:10px auto 0;width:220px;border-radius:999px;background:rgba(18,13,9,.7);border:2px solid rgba(255,255,255,.75);overflow:hidden}
+.mash .mb i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#ffd36a,#9fe08a)}
+.mash.p1 .mt{text-shadow:0 4px 0 var(--p1),0 8px 30px rgba(0,0,0,.75)}.mash.p2 .mt{text-shadow:0 4px 0 var(--p2),0 8px 30px rgba(0,0,0,.75)}
+@keyframes mashp{from{transform:scale(1) rotate(-1.5deg)}to{transform:scale(1.08) rotate(1.5deg)}}
+#finish{position:absolute;left:50%;top:80%;transform:translateX(-50%);display:none;pointer-events:none;font-weight:800;font-size:18px;color:#fff;text-shadow:0 2px 8px #000;background:rgba(18,13,9,.62);border:1px solid var(--line);border-radius:999px;padding:7px 16px;white-space:nowrap}
+#finish.on{display:block}
 #banner{position:absolute;left:0;right:0;top:34%;text-align:center;pointer-events:none;opacity:0}
 #banner .big{font-size:clamp(44px,9vw,104px);color:#fff;text-shadow:0 5px 0 var(--red),0 10px 40px rgba(0,0,0,.7)}
 #banner .s{font-weight:800;font-size:20px;color:#fff;text-shadow:0 2px 10px #000;margin-top:8px}
@@ -130,6 +143,7 @@ input{text-transform:lowercase;letter-spacing:.2em;width:9em}
 #sCloset{padding-right:0}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tabs button{min-height:38px;padding:6px 14px;border-radius:999px}
+button.mini{min-height:30px;padding:4px 12px;border-radius:999px;font-size:13px;margin-left:4px}
 .tabs button[aria-pressed=true]{background:rgba(217,176,122,.25);border-color:var(--clay)}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
 .item{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;padding:8px 12px 8px 8px;border-radius:14px;align-items:center}
@@ -320,19 +334,20 @@ button.go:hover{background:linear-gradient(180deg,#f6634a,#dd3e2a)}
       <div class="panel"><div class="lbl">The fight</div>
         <p>Push the other cat off the edge. Each round lasts 20 seconds; after that comes a 10-second sudden push. If nobody falls, the cat nearer the middle wins. First to 3 rounds takes the match.</p>
         <p>The camera rides behind your cat, so forward always means toward the other cat. Lean into it and your cat keeps shoving.</p>
-        <p><b>Swat</b> is a quick paw that knocks the other cat back, and knocks off a cat hanging from the edge. <b>Slam</b>: hold to crouch and wiggle, let go to throw your whole weight. The longer you hold, the harder it lands. <b>Loaf</b>: hold to tuck in and become very heavy, but you can't move. A cat pushed just past the edge hangs on by its claws: push back in and tap to climb up.</p>
+        <p><b>Push</b> is a sumo shove: both front paws out and a step forward. It knocks the other cat back, and loosens a cat hanging from the edge. <b>Slam</b>: hold to crouch and wiggle, let go to hop forward and throw your whole weight. The longer you hold, the harder it lands. <b>Loaf</b>: hold to tuck in and become very heavy, but you can't move. A cat pushed just past the edge hangs on by its claws: mash any key, fast, to climb back up before its grip runs out.</p>
         <p><b>Treats</b> come from every match: more for a win, extra for a body slam off the edge, for knocking off a cat that's hanging on, and for a 3 to 0. Spend them in the Cat closet on coats, hats, collars and arenas.</p>
-        <p>Watch the house: butter is slippery, the rolling pin rolls through, the blender shakes, the lazy Susan turns, pillows bounce and the soap drifts.</p>
+        <p><b>Your own cat sounds</b>: drag sound files onto this page to replace the cat voices, one by one. Name each file after its slot, like cat-hiss.mp3, cat-push-grunt.mp3 or cat-fall-yowl.mp3 (add -2, -3 for extra takes). They stay in this browser. <button id="soundClear" class="mini" type="button">Remove my sounds</button> <span id="soundNote" class="dim"></span></p>
+        <p>Watch the house: butter is slippery, the rolling pin rolls through, the blender shakes, the lazy Susan turns, pillows bounce, the soap drifts, the washing machine goes into its spin, the ironing board rocks, and on the sofa the only way out is off the front.</p>
       </div>
       <div class="panel"><div class="lbl">Keys</div>
         <div class="keys">
           <span>Move</span><b>WASD or arrows</b>
           <span>Slam</span><b>Hold Space (or right mouse button), let go</b>
-          <span>Swat</span><b>J or left click</b>
+          <span>Push</span><b>J or left click</b>
           <span>Loaf</span><b>Shift</b>
-          <span>Player 1</span><b>WASD, F swat, G slam, H loaf</b>
-          <span>Player 2</span><b>Arrows, comma swat, period slam, slash loaf (or numpad 1 2 3)</b>
-          <span>Gamepad</span><b>Stick, A swat, X or RT slam, B or LT loaf</b>
+          <span>Player 1</span><b>WASD, F push, G slam, H loaf</b>
+          <span>Player 2</span><b>Arrows, comma push, period slam, slash loaf (or numpad 1 2 3)</b>
+          <span>Gamepad</span><b>Stick, A push, X or RT slam, B or LT loaf</b>
           <span>Phone</span><b>Left thumb stick, buttons on the right</b>
           <span>Pause</span><b>Esc or P</b>
         </div>
@@ -369,9 +384,12 @@ button.go:hover{background:linear-gradient(180deg,#f6634a,#dd3e2a)}
     <button id="pauseBtn" aria-label="Pause"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
     <div id="banner"><div class="big"></div><div class="s"></div></div>
     <div id="hint"></div>
+    <div class="mash" id="mash0"><div class="mt"></div><div class="ms"></div><div class="mb"><i></i></div></div>
+    <div class="mash" id="mash1"><div class="mt"></div><div class="ms"></div><div class="mb"><i></i></div></div>
+    <div id="finish">They're hanging on. <b>Push them off!</b></div>
   </div>
   <div id="replay"><div class="bar top"></div><div class="bar bot"></div><div class="tag">Replay</div><div class="skip">Tap or press any key to skip</div></div>
-  <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tbSwat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13V7.5a1.5 1.5 0 0 1 3 0V12M10 11V5.5a1.5 1.5 0 0 1 3 0V11M13 11V6.5a1.5 1.5 0 0 1 3 0V12M16 12V9.5a1.5 1.5 0 0 1 3 0V14c0 4-2.6 7-6.5 7S7 18.5 5.3 15.6L4 13.4a1.5 1.5 0 0 1 2.6-1.5L7 12.5"/></svg><span>Swat</span></div><div class="tb" id="tbCharge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h9M10 7l5 5-5 5"/><path d="M18 5v14"/></svg><span>Slam</span></div><div class="tb" id="tbLoaf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c0-5 3.6-9 8-9s8 4 8 9z"/><path d="M8 8.6 7 5l3.2 2.4M16 8.6 17 5l-3.2 2.4"/></svg><span>Loaf</span></div></div>
+  <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tbSwat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13V7.5a1.5 1.5 0 0 1 3 0V12M10 11V5.5a1.5 1.5 0 0 1 3 0V11M13 11V6.5a1.5 1.5 0 0 1 3 0V12M16 12V9.5a1.5 1.5 0 0 1 3 0V14c0 4-2.6 7-6.5 7S7 18.5 5.3 15.6L4 13.4a1.5 1.5 0 0 1 2.6-1.5L7 12.5"/></svg><span>Push</span></div><div class="tb" id="tbCharge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h9M10 7l5 5-5 5"/><path d="M18 5v14"/></svg><span>Slam</span></div><div class="tb" id="tbLoaf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c0-5 3.6-9 8-9s8 4 8 9z"/><path d="M8 8.6 7 5l3.2 2.4M16 8.6 17 5l-3.2 2.4"/></svg><span>Loaf</span></div></div>
 </div>
 <div id="err"><div><h2>Cat Sumo needs 3D graphics</h2><p>This browser couldn't start WebGL 2. Try a recent Chrome, Edge, Firefox or Safari, or turn on hardware acceleration.</p></div></div>
 <script type="module" src="./game.js"></script>
